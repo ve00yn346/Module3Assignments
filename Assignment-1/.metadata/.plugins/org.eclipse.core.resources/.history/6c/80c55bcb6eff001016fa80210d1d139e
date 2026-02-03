@@ -1,0 +1,9 @@
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class TestLombok {
+    private int id;
+    private String name;
+}

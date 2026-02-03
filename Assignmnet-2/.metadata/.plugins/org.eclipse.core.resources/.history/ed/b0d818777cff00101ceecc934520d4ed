@@ -1,0 +1,29 @@
+package com.app;
+
+public class Snippet {
+	MODULE: Spring Boot (Modern Java Enterprise)
+	© 2026 Busycoder Academy. All rights reserved.
+	
+	This assignment material is the intellectual property of Busycoder Academy and is provided strictly for classroom training conducted by the trainer.
+	
+	This content is not intended for self-study distribution or public reuse.
+	
+	ASSIGNMENT 2 – Spring Boot REST API (CRUD + Layers + DTO)
+	Learning Objectives
+	After completing this assignment, participants will be able to:
+	
+	Build a RESTful API using Spring Boot
+	Implement a layered architecture (Controller → Service → Repository)
+	Use DTOs for data transfer
+	Understand request/response mapping
+	Implement CRUD operations (Create, Read, Update, Delete)
+	Work with in-memory database H2 for testing
+	Understand how Spring Boot simplifies REST development
+	General Instructions
+	Continue working inside your Spring Boot project or create a new one
+	Dependencies: Spring Web, Spring Boot DevTools, Lombok (optional), H2 Database
+	Application should run on port 8080 unless changed
+	Use constructor-based dependency injection
+	Follow proper 
+}
+

@@ -1,0 +1,28 @@
+package com.app.util;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class Validate {
+	
+	private final Formater formater;
+	
+	public Validate(Formater formater) {
+		this.formater=formater;
+	}
+	
+	
+	  public boolean isValid(String name) {
+
+	        if (formater.isCheckNameSpell(name)) {
+	            return true;
+	        }
+
+	        throw new IllegalStateException("Insert the valid name");
+	    }
+	
+	
+	
+	
+
+}

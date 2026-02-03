@@ -1,0 +1,22 @@
+package com.app.service;
+
+import org.springframework.stereotype.Service;
+
+import com.app.controller.Welcomeservice;
+import com.app.util.Validate;
+
+@Service
+public class WelcomeService {
+	
+	private final Validate validate;
+	
+	public WelcomeService( Validate validate) {
+		this.validate = validate;
+	}
+	
+	public String greet(String name) {
+		
+		if()
+		return "Welcome " + name + " to Spring boot!";
+	}
+}

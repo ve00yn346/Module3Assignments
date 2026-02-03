@@ -1,0 +1,51 @@
+package com.app.controller;
+
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.app.service.WelcomeService;
+import com.app.util.Validate;
+
+@RestController
+@RequestMapping("/api")
+public class WelcomeController {
+	
+	private final WelcomeService welcomeService;
+	private final Validate validate;
+	
+	
+	public WelcomeController(WelcomeService welcomeService) {
+		this.welcomeService=welcomeService;
+	}
+	
+	public WelcomeController(Welcomeservice welcomeService) {
+		this.validate = validate;
+	}
+	
+	@GetMapping("welcome/{name}")
+	public String welcome(@PathVariable String name) {
+		
+		
+		
+		try {
+			if(validate.isValid(name)) {
+				return welcomeService.greet(name);
+			}
+			
+			
+			
+			
+			
+		} catch (Exception e) {
+			return e.getMessage();
+		}
+		
+	}
+	
+	
+	
+
+}

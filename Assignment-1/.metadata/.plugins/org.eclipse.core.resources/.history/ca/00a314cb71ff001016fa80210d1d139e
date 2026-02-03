@@ -1,0 +1,9 @@
+package com.app.service;
+
+public class WelcomeService {
+
+	
+	public String greet(String name) {
+		return "Welcome " + name + "to Spring boot!";
+	}
+}

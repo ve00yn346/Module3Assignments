@@ -1,0 +1,3 @@
+spring.application.name=SpringBootFundamentals
+management.endpoints.web.exposure.include=*
+

@@ -1,0 +1,67 @@
+package com.app.aop;
+
+import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.ProceedingJoinPoint;
+import org.aspectj.lang.annotation.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+
+@Aspect
+@Component
+public class LoggingAspect {
+
+    private static final Logger logger =
+            LoggerFactory.getLogger(LoggingAspect.class);
+
+    // 🔹 Q5 – Named Pointcut (ALL SERVICE METHODS)
+    @Pointcut("execution(* com.app.service.*.*(..))")
+    public void serviceLayer() {}
+
+    // 🔹 Q1 – BEFORE
+    @Before("serviceLayer()")
+    public void beforeMethod(JoinPoint joinPoint) {
+        logger.info("➡️ BEFORE : {}", joinPoint.getSignature());
+    }
+
+    // 🔹 Q1 – AFTER
+    @After("serviceLayer()")
+    public void afterMethod(JoinPoint joinPoint) {
+        logger.info("⬅️ AFTER : {}", joinPoint.getSignature());
+    }
+
+    // 🔹 Q2 – AFTER RETURNING (JPA example)
+    @AfterReturning(
+            value = "execution(* com.app.service.BookService.getBook(..))",
+            returning = "result")
+    public void afterReturning(Object result) {
+        logger.info("✅ RETURN VALUE : {}", result);
+    }
+
+    // 🔹 Q3 – AFTER THROWING
+    @AfterThrowing(
+            value = "serviceLayer()",
+            throwing = "ex")
+    public void afterThrowing(Exception ex) {
+        logger.error("❌ EXCEPTION : {}", ex.getMessage());
+    }
+
+    // 🔹 Q4 – AROUND (Performance Monitoring)
+    @Around("serviceLayer()")
+    public Object measureTime(ProceedingJoinPoint pjp) throws Throwable {
+
+        long start = System.currentTimeMillis();
+
+        Object result = pjp.proceed(); // actual method call
+
+        long end = System.currentTimeMillis();
+
+        logger.info(
+                "⏱ EXECUTION TIME {} : {} ms",
+                pjp.getSignature(),
+                (end - start)
+        );
+
+        return result;
+    }
+}
